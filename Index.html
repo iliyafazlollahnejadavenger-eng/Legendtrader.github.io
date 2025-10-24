@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پلتفرم تحلیل و آموزش معاملات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .edit-mode {
+            border: 2px dashed #10b981;
+            background: rgba(16, 185, 129, 0.1);
+        }
+        
+        .edit-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 20;
+            cursor: pointer;
+            background: #10b981 !important;
+            color: white !important;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .edit-btn:hover {
+            background: #059669 !important;
+            transform: scale(1.05);
+        }
+        
+        .editable {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .editable:hover .edit-btn {
+            opacity: 1;
+        }
+        
+        .editable:hover {
+            outline: 2px dashed #10b981;
+            outline-offset: 4px;
+            background: rgba(16, 185, 129, 0.05);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+        }
+        
+        .card-hover {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white min-h-full">
+    <!-- Header -->
+    <header class="gradient-bg shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="w-10 h-10 bg-gradient-to-r from-blue-500 to-green-500 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-xl">₿</span>
+                    </div>
+                    <div class="editable" data-section="site-title">
+                        <h1 class="text-2xl font-bold text-white">پلتفرم تحلیل و آموزش معاملات</h1>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                </div>
+                <nav class="hidden md:flex space-x-6 space-x-reverse">
+                    <a href="#forex" class="text-gray-300 hover:text-blue-400 transition-colors">فارکس</a>
+                    <a href="#crypto" class="text-gray-300 hover:text-green-400 transition-colors">کریپتو</a>
+                    <a href="#news" class="text-gray-300 hover:text-blue-400 transition-colors">اخبار</a>
+                    <a href="#education" class="text-gray-300 hover:text-green-400 transition-colors">آموزش</a>
+                    <a href="#courses" class="text-gray-300 hover:text-blue-400 transition-colors">دوره‌ها</a>
+                    <a href="#team" class="text-gray-300 hover:text-green-400 transition-colors">تیم</a>
+                </nav>
+                <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="#forex" class="block text-gray-300 hover:text-blue-400 py-2">تحلیل فارکس</a>
+                <a href="#crypto" class="block text-gray-300 hover:text-green-400 py-2">تحلیل کریپتو</a>
+                <a href="#news" class="block text-gray-300 hover:text-blue-400 py-2">اخبار اقتصادی</a>
+                <a href="#education" class="block text-gray-300 hover:text-green-400 py-2">آموزش‌ها</a>
+                <a href="#courses" class="block text-gray-300 hover:text-blue-400 py-2">دوره‌های آموزشی</a>
+                <a href="#team" class="block text-gray-300 hover:text-green-400 py-2">تیم معاملاتی</a>
+            </div>
+        </div>
+    </header> 
+
+    <main>
+        <!-- Hero Section -->
+        <section class="gradient-bg py-20">
+            <div class="container mx-auto px-4 text-center">
+                <div class="editable mb-6" data-section="hero-title">
+                    <h2 class="text-5xl font-bold bg-gradient-to-r from-blue-400 to-green-400 bg-clip-text text-transparent">
+                        تحلیل حرفه‌ای بازارهای مالی
+                    </h2>
+                    <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                </div>
+                <div class="editable mb-8" data-section="hero-subtitle">
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                        با تحلیل‌های دقیق فارکس و کریپتو، آخرین اخبار اقتصادی و آموزش‌های جامع، مسیر موفقیت در معاملات را طی کنید
+                    </p>
+                    <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showComingSoon()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                        شروع یادگیری
+                    </button>
+                    <button class="border border-green-500 text-green-400 hover:bg-green-500 hover:text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+                        مشاهده تحلیل‌ها
+                    </button>
+                </div>
+            </div>
+        </section> 
+
+        <!-- Forex Analysis Section -->
+        <section id="forex" class="py-16 bg-slate-800">
+            <div class="container mx-auto px-4">
+                <div class="editable mb-12" data-section="forex-title">
+                    <h3 class="text-4xl font-bold text-center mb-4 text-blue-400">تحلیل بازار فارکس</h3>
+                    <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-slate-700 rounded-lg p-6 card-hover editable" data-section="forex-card-1">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center ml-4">
+                                <span class="text-white font-bold">EUR/USD</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold">یورو دلار</h4>
+                                <p class="text-green-400">صعودی +0.85%</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">تحلیل تکنیکال نشان‌دهنده روند صعودی قوی در جفت ارز یورو دلار است. سطح مقاومت 1.0950 در حال آزمایش.</p>
+                        <button class="text-blue-400 hover:text-blue-300 font-semibold">مطالعه کامل →</button>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="bg-slate-700 rounded-lg p-6 card-hover editable" data-section="forex-card-2">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center ml-4">
+                                <span class="text-white font-bold">GBP/USD</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold">پوند دلار</h4>
+                                <p class="text-red-400">نزولی -0.42%</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">پوند در برابر دلار تحت فشار قرار دارد. انتظار می‌رود تا سطح حمایت 1.2650 آزمایش شود.</p>
+                        <button class="text-blue-400 hover:text-blue-300 font-semibold">مطالعه کامل →</button>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="bg-slate-700 rounded-lg p-6 card-hover editable" data-section="forex-card-3">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-600 rounded-lg flex items-center justify-center ml-4">
+                                <span class="text-white font-bold">USD/JPY</span>
+                            </div>
+                            <div>
+                                <h4 class="text-lg font-semibold">دلار ین</h4>
+                                <p class="text-green-400">صعودی +1.23%</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">دلار در برابر ین ژاپن رشد قابل توجهی داشته است. هدف بعدی سطح 151.50 خواهد بود.</p>
+                        <button class="text-blue-400 hover:text-blue-300 font-semibold">مطالعه کامل →</button>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                </div>
+            </div>
+        </section> 
+
+        <!-- Crypto Analysis Section -->
+        <section id="crypto" class="py-16 bg-slate-900">
+            <div class="container mx-auto px-4">
+                <div class="editable mb-12" data-section="crypto-title">
+                    <h3 class="text-4xl font-bold text-center mb-4 text-green-400">تحلیل بازار کریپتو</h3>
+                    <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-slate-800 rounded-lg p-6 card-hover editable" data-section="crypto-card-1">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-orange-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <span class="text-white font-bold text-xl">₿</span>
+                            </div>
+                            <h4 class="text-lg font-semibold">بیت کوین</h4>
+                            <p class="text-2xl font-bold text-green-400">$67,450</p>
+                            <p class="text-green-400">+3.2%</p>
+                        </div>
+                        <p class="text-gray-300 text-sm">روند صعودی قوی با شکست مقاومت کلیدی</p>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="bg-slate-800 rounded-lg p-6 card-hover editable" data-section="crypto-card-2">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <span class="text-white font-bold text-xl">Ξ</span>
+                            </div>
+                            <h4 class="text-lg font-semibold">اتریوم</h4>
+                            <p class="text-2xl font-bold text-green-400">$3,890</p>
+                            <p class="text-green-400">+5.7%</p>
+                        </div>
+                        <p class="text-gray-300 text-sm">رشد قابل توجه پس از آپدیت شبکه</p>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="bg-slate-800 rounded-lg p-6 card-hover editable" data-section="crypto-card-3">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <span class="text-white font-bold text-xl">◉</span>
+                            </div>
+                            <h4 class="text-lg font-semibold">بایننس کوین</h4>
+                            <p class="text-2xl font-bold text-red-400">$598</p>
+                            <p class="text-red-400">-1.8%</p>
+                        </div>
+                        <p class="text-gray-300 text-sm">تصحیح کوتاه مدت در روند صعودی</p>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="bg-slate-800 rounded-lg p-6 card-hover editable" data-section="crypto-card-4">
+                        <div class="text-center mb-4">
+                            <div class="w-16 h-16 bg-purple-500 rounded-full flex items-center justify-center mx-auto mb-3">
+                                <span class="text-white font-bold text-xl">◆</span>
+                            </div>
+                            <h4 class="text-lg font-semibold">سولانا</h4>
+                            <p class="text-2xl font-bold text-green-400">$178</p>
+                            <p class="text-green-400">+8.4%</p>
+                        </div>
+                        <p class="text-gray-300 text-sm">عملکرد فوق‌العاده در هفته گذشته</p>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                </div>
+            </div>
+        </section> 
+
+        <!-- Economic News Section -->
+        <section id="news" class="py-16 bg-slate-800">
+            <div class="container mx-auto px-4">
+                <div class="editable mb-12" data-section="news-title">
+                    <h3 class="text-4xl font-bold text-center mb-4 text-blue-400">اخبار اقتصادی</h3>
+                    <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="space-y-6">
+                        <article class="bg-slate-700 rounded-lg p-6 card-hover editable" data-section="news-1">
+                            <div class="flex items-start space-x-4 space-x-reverse">
+                                <div class="w-3 h-3 bg-blue-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-2">تصمیم جدید فدرال رزرو آمریکا</h4>
+                                    <p class="text-gray-300 mb-3">بانک مرکزی آمریکا نرخ بهره را بدون تغییر نگه داشت و سیگنال‌های مثبتی برای آینده ارسال کرد.</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-400">2 ساعت پیش</span>
+                                        <button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">ادامه مطلب</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                        </article>
+                        
+                        <article class="bg-slate-700 rounded-lg p-6 card-hover editable" data-section="news-2">
+                            <div class="flex items-start space-x-4 space-x-reverse">
+                                <div class="w-3 h-3 bg-green-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-2">رشد اقتصادی چین بالاتر از انتظار</h4>
+                                    <p class="text-gray-300 mb-3">آمارهای جدید نشان می‌دهد اقتصاد چین در سه‌ماهه سوم رشد 4.9 درصدی داشته است.</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-400">5 ساعت پیش</span>
+                                        <button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">ادامه مطلب</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                        </article>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <article class="bg-slate-700 rounded-lg p-6 card-hover editable" data-section="news-3">
+                            <div class="flex items-start space-x-4 space-x-reverse">
+                                <div class="w-3 h-3 bg-yellow-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-2">قیمت طلا به رکورد جدید رسید</h4>
+                                    <p class="text-gray-300 mb-3">طلا با عبور از مرز 2100 دلار به بالاترین قیمت تاریخ خود رسید و سرمایه‌گذاران را متعجب کرد.</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-400">1 روز پیش</span>
+                                        <button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">ادامه مطلب</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                        </article>
+                        
+                        <article class="bg-slate-700 rounded-lg p-6 card-hover editable" data-section="news-4">
+                            <div class="flex items-start space-x-4 space-x-reverse">
+                                <div class="w-3 h-3 bg-purple-500 rounded-full mt-2 flex-shrink-0"></div>
+                                <div>
+                                    <h4 class="text-lg font-semibold mb-2">تحولات جدید در بازار نفت</h4>
+                                    <p class="text-gray-300 mb-3">قیمت نفت خام پس از تصمیمات اوپک پلاس و تنش‌های ژئوپلیتیک روند صعودی پیدا کرده است.</p>
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-gray-400">2 روز پیش</span>
+                                        <button class="text-blue-400 hover:text-blue-300 text-sm font-semibold">ادامه مطلب</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section> 
+
+        <!-- Education Section -->
+        <section id="education" class="py-16 bg-slate-900">
+            <div class="container mx-auto px-4">
+                <div class="editable mb-12" data-section="education-title">
+                    <h3 class="text-4xl font-bold text-center mb-4 text-green-400">آموزش‌های معاملاتی</h3>
+                    <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-slate-800 rounded-lg overflow-hidden card-hover editable" data-section="education-1">
+                        <div class="h-48 bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="text-xl font-bold text-white">تحلیل تکنیکال</h4>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-300 mb-4">آموزش کامل تحلیل تکنیکال از مبتدی تا پیشرفته شامل الگوها، اندیکاتورها و استراتژی‌های معاملاتی</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-400">12 درس • 8 ساعت</span>
+                                <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">شروع یادگیری</button>
+                            </div>
+                        </div>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="bg-slate-800 rounded-lg overflow-hidden card-hover editable" data-section="education-2">
+                        <div class="h-48 bg-gradient-to-br from-green-600 to-green-800 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="text-xl font-bold text-white">مدیریت ریسک</h4>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-300 mb-4">یادگیری اصول مدیریت ریسک، تعیین حد ضرر، اندازه پوزیشن و حفظ سرمایه در معاملات</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-400">8 درس • 5 ساعت</span>
+                                <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">شروع یادگیری</button>
+                            </div>
+                        </div>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="bg-slate-800 rounded-lg overflow-hidden card-hover editable" data-section="education-3">
+                        <div class="h-48 bg-gradient-to-br from-purple-600 to-purple-800 flex items-center justify-center">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                                    </svg>
+                                </div>
+                                <h4 class="text-xl font-bold text-white">روانشناسی معاملات</h4>
+                            </div>
+                        </div>
+                        <div class="p-6">
+                            <p class="text-gray-300 mb-4">کنترل احساسات، غلبه بر ترس و طمع، و ایجاد ذهنیت برنده در معاملات مالی</p>
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-400">10 درس • 6 ساعت</span>
+                                <button class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">شروع یادگیری</button>
+                            </div>
+                        </div>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                </div>
+            </div>
+        </section> 
+
+        <!-- Courses Section -->
+        <section id="courses" class="py-16 bg-slate-800">
+            <div class="container mx-auto px-4">
+                <div class="editable mb-12" data-section="courses-title">
+                    <h3 class="text-4xl font-bold text-center mb-4 text-blue-400">دوره‌های آموزشی</h3>
+                    <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-slate-700 rounded-lg p-8 card-hover editable" data-section="course-1">
+                        <div class="flex items-start justify-between mb-6">
+                            <div>
+                                <h4 class="text-2xl font-bold mb-2">دوره جامع معاملات فارکس</h4>
+                                <p class="text-gray-300">از صفر تا صد معاملات در بازار فارکس</p>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-3xl font-bold text-blue-400">2,500,000</div>
+                                <div class="text-sm text-gray-400">تومان</div>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-green-400 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">25 ساعت ویدیو آموزشی</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-green-400 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">پشتیبانی 6 ماهه</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-green-400 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">گواهینامه معتبر</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                            ثبت نام در دوره
+                        </button>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="bg-slate-700 rounded-lg p-8 card-hover editable" data-section="course-2">
+                        <div class="flex items-start justify-between mb-6">
+                            <div>
+                                <h4 class="text-2xl font-bold mb-2">دوره تخصصی کریپتو</h4>
+                                <p class="text-gray-300">سرمایه‌گذاری هوشمند در ارزهای دیجیتال</p>
+                            </div>
+                            <div class="text-left">
+                                <div class="text-3xl font-bold text-green-400">3,200,000</div>
+                                <div class="text-sm text-gray-400">تومان</div>
+                            </div>
+                        </div>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-green-400 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">30 ساعت ویدیو آموزشی</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-green-400 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">پشتیبانی 1 ساله</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-green-400 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                <span class="text-gray-300">دسترسی به سیگنال‌ها</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-lg font-semibold transition-colors">
+                            ثبت نام در دوره
+                        </button>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                </div>
+            </div>
+        </section> 
+
+        <!-- Team Section -->
+        <section id="team" class="py-16 bg-slate-900">
+            <div class="container mx-auto px-4">
+                <div class="editable mb-12" data-section="team-title">
+                    <h3 class="text-4xl font-bold text-center mb-4 text-green-400">تیم معاملاتی ما</h3>
+                    <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="text-center editable" data-section="team-member-1">
+                        <div class="w-32 h-32 bg-gradient-to-br from-blue-500 to-blue-700 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <span class="text-4xl font-bold text-white">ع.م</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">علی محمدی</h4>
+                        <p class="text-blue-400 mb-3">تحلیلگر ارشد فارکس</p>
+                        <p class="text-gray-300 text-sm">بیش از 8 سال تجربه در تحلیل بازارهای مالی و مدیریت پرتفوی</p>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="text-center editable" data-section="team-member-2">
+                        <div class="w-32 h-32 bg-gradient-to-br from-green-500 to-green-700 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <span class="text-4xl font-bold text-white">س.ا</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">سارا احمدی</h4>
+                        <p class="text-green-400 mb-3">متخصص کریپتو</p>
+                        <p class="text-gray-300 text-sm">کارشناس ارزهای دیجیتال با تجربه سرمایه‌گذاری در پروژه‌های بلاک چین</p>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                    
+                    <div class="text-center editable" data-section="team-member-3">
+                        <div class="w-32 h-32 bg-gradient-to-br from-purple-500 to-purple-700 rounded-full mx-auto mb-6 flex items-center justify-center">
+                            <span class="text-4xl font-bold text-white">م.ر</span>
+                        </div>
+                        <h4 class="text-xl font-bold mb-2">محمد رضایی</h4>
+                        <p class="text-purple-400 mb-3">مدیر استراتژی</p>
+                        <p class="text-gray-300 text-sm">طراح استراتژی‌های معاملاتی و مدیر تیم با سابقه موفق در بازارهای مالی</p>
+                        <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main> 
+
+    <!-- Footer -->
+    <footer class="gradient-bg py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="editable" data-section="footer-about">
+                    <h5 class="text-lg font-bold mb-4 text-white">درباره ما</h5>
+                    <p class="text-gray-300 text-sm">پلتفرم پیشرو در ارائه تحلیل‌های مالی و آموزش‌های تخصصی معاملات</p>
+                    <button class="edit-btn" onclick="editContent(this)">ویرایش</button>
+                </div>
+                <div class="editable" data-section="footer-links">
+                    <h5 class="text-lg font-bold mb-4 text-white">لینک‌های مفید</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="text-gray-300 hover:text-blue-400">تحلیل‌های روزانه</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-blue-400">وبینارهای آموزشی</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-blue-400">کتابخانه آموزشی</a></li>
